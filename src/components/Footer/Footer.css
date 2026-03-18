@@ -1,0 +1,131 @@
+.footer {
+  width: 100%;
+  padding: 50px 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: 100px;
+}
+
+.footer-shell {
+  padding: 26px 24px;
+  border-radius: 18px;
+  background: #0f1116;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 18px;
+}
+
+.footer-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.footer-block h3 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footer-desc {
+  color: #9aa4b5;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.footer-block ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-block ul li {
+  list-style: none;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-block ul li:hover {
+  color: #8df9c6;
+  transform: translateX(2px);
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-social-row p {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.footer-social-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social-icons img {
+  width: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.footer-social-icons img:hover {
+  background: var(--gradient);
+  transform: translateY(-2px);
+}
+
+.footer-copy {
+  text-align: center;
+  font-size: 13px;
+  color: #9aa4b5;
+  padding-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-social-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

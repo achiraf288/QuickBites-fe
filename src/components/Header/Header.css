@@ -1,0 +1,649 @@
+.header {
+  position: relative;
+  height: 540px;
+  margin: 24px 0 48px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow);
+  transition: background-image 1s ease-in-out;
+}
+
+.header-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 107, 107, 0.4), transparent 34%),
+    radial-gradient(circle at 80% 0%, rgba(78, 205, 196, 0.3), transparent 28%),
+    linear-gradient(120deg, rgba(25, 25, 35, 0.9) 0%, rgba(25, 25, 35, 0.5) 52%, rgba(25, 25, 35, 0.2) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent);
+}
+
+.header-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  height: 100%;
+  padding: 56px 56px 48px;
+  gap: 24px;
+  animation: fadeIn 0.9s ease;
+}
+
+.header-contents {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #fff;
+}
+
+.hero-title {
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1.1;
+  font-weight: 400;
+  font-family: 'Brush Script MT', 'Segoe Script', 'Lucida Handwriting', cursive;
+  font-style: normal;
+  background: linear-gradient(135deg, #ffffff 0%, #ff6b6b 50%, #4ecdc4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.02em;
+}
+
+.hero-title span {
+  display: block;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  font-size: 0.9em;
+  margin-top: 0.1em;
+}
+
+/* Rolling Pizza Animation */
+.rolling-pizza-container {
+  position: relative;
+  height: 60px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.rolling-pizza {
+  position: absolute;
+  left: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: roll-pizza 8s linear infinite;
+}
+
+.pizza-body {
+  width: 50px;
+  height: 50px;
+  position: relative;
+  animation: rotate-pizza 1s linear infinite;
+}
+
+.pizza-crust {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ffd700 0%, #ff8c00 70%, #8b4513 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+}
+
+.pizza-toppings {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.topping {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.topping.pepperoni {
+  width: 12px;
+  height: 12px;
+  background: #8b0000;
+  top: 8px;
+  left: 15px;
+  box-shadow: 0 2px 4px rgba(139, 0, 0, 0.3);
+}
+
+.topping.cheese {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 0, 0.8) 0%, rgba(255, 215, 0, 0.4) 100%);
+  border-radius: 50%;
+}
+
+.topping.herb {
+  width: 6px;
+  height: 6px;
+  background: #228b22;
+  top: 25px;
+  left: 8px;
+  border-radius: 2px;
+  transform: rotate(25deg);
+  box-shadow: 0 1px 2px rgba(34, 139, 34, 0.3);
+}
+
+@keyframes roll-pizza {
+  0% {
+    left: -100px;
+  }
+  100% {
+    left: calc(100% + 100px);
+  }
+}
+
+@keyframes rotate-pizza {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4ecdc4;
+  font-weight: 600;
+}
+
+.lede {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.primary-btn {
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  box-shadow: 0 12px 40px rgba(255, 107, 107, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 46px rgba(78, 205, 196, 0.4);
+}
+
+.ghost-link {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid #4ecdc4;
+  color: #4ecdc4;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.ghost-link:hover {
+  background: #4ecdc4;
+  color: #191923;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.stats div {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 107, 107, 0.2);
+}
+
+.stats strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ff6b6b;
+}
+
+.stats span {
+  color: rgba(78, 205, 196, 0.9);
+  font-size: 13px;
+}
+
+.header-card {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 1s ease 0.1s backwards;
+}
+
+.card-top h3 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+}
+
+.card-desc {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.card-meta div {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 107, 107, 0.08);
+  border: 1px solid rgba(255, 107, 107, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-meta span {
+  font-size: 12px;
+  color: #4ecdc4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card-meta strong {
+  font-size: 16px;
+}
+
+.card-cta {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.card-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+}
+
+/* Pizza Delivery Animation */
+.pizza-delivery-animation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 1s ease 0.1s backwards;
+}
+
+.delivery-scene {
+  position: relative;
+  width: 250px;
+  height: 150px;
+  overflow: hidden;
+}
+
+.pizza-guy-bike {
+  position: absolute;
+  bottom: 20px;
+  left: -120px;
+  width: 100px;
+  height: 100px;
+  animation: bike-ride 4s linear infinite;
+}
+
+.bike {
+  position: relative;
+  width: 80px;
+  height: 60px;
+}
+
+.bike-frame {
+  position: absolute;
+  bottom: 15px;
+  left: 10px;
+  width: 50px;
+  height: 2px;
+  background: #4ecdc4;
+}
+
+.bike-frame::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 2px;
+  height: 20px;
+  background: #4ecdc4;
+}
+
+.bike-frame::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: 0;
+  width: 2px;
+  height: 20px;
+  background: #4ecdc4;
+}
+
+.bike-wheel {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #333;
+  border-radius: 50%;
+  background: transparent;
+  animation: wheel-rotate 0.5s linear infinite;
+}
+
+.bike-wheel.front {
+  right: 0;
+}
+
+.bike-wheel.back {
+  left: 0;
+}
+
+.bike-wheel::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 2px;
+  background: #333;
+}
+
+.bike-seat {
+  position: absolute;
+  bottom: 35px;
+  left: 20px;
+  width: 15px;
+  height: 5px;
+  background: #333;
+  border-radius: 2px;
+}
+
+.bike-handlebars {
+  position: absolute;
+  bottom: 35px;
+  right: 15px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  border-left: none;
+  border-bottom: none;
+  transform: rotate(-45deg);
+}
+
+.pizza-guy {
+  position: absolute;
+  bottom: 40px;
+  left: 15px;
+  width: 40px;
+  height: 60px;
+}
+
+.head {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  margin: 0 auto;
+}
+
+.face {
+  width: 15px;
+  height: 15px;
+  background: #fdbcb4;
+  border-radius: 50%;
+  position: relative;
+}
+
+.cap {
+  position: absolute;
+  top: -6px;
+  left: -2px;
+  width: 18px;
+  height: 9px;
+  background: #ff6b6b;
+  border-radius: 50% 50% 0 0;
+}
+
+.body {
+  position: relative;
+  width: 20px;
+  height: 25px;
+  margin: 0 auto;
+}
+
+.torso {
+  width: 20px;
+  height: 20px;
+  background: #4ecdc4;
+  border-radius: 3px 3px 0 0;
+}
+
+.arms {
+  position: absolute;
+  top: 2px;
+  width: 100%;
+  height: 15px;
+}
+
+.arm {
+  position: absolute;
+  width: 5px;
+  height: 15px;
+  background: #fdbcb4;
+  border-radius: 2px;
+}
+
+.arm.left {
+  left: -3px;
+  transform: rotate(-20deg);
+  animation: ride-arm-left 0.5s ease-in-out infinite;
+}
+
+.arm.right {
+  right: -3px;
+  transform: rotate(30deg);
+  animation: ride-arm-right 0.5s ease-in-out infinite;
+}
+
+.pizza-box {
+  position: absolute;
+  top: -12px;
+  right: -15px;
+  width: 18px;
+  height: 18px;
+}
+
+.box-lid {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: #ff6b6b;
+}
+
+.box-base {
+  position: absolute;
+  top: 2px;
+  width: 100%;
+  height: 16px;
+  background: #ff8c8c;
+  border: 1px solid #ff6b6b;
+  border-radius: 1px;
+}
+
+.legs {
+  position: absolute;
+  bottom: -15px;
+  width: 100%;
+  height: 20px;
+}
+
+.leg {
+  position: absolute;
+  width: 6px;
+  height: 20px;
+  background: #333;
+  border-radius: 0 0 2px 2px;
+}
+
+.leg.left {
+  left: 4px;
+  transform: rotate(-10deg);
+  animation: pedal-leg-left 0.5s ease-in-out infinite;
+}
+
+.leg.right {
+  right: 4px;
+  transform: rotate(10deg);
+  animation: pedal-leg-right 0.5s ease-in-out infinite;
+}
+
+.delivery-path {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 100%);
+}
+
+.steam {
+  position: absolute;
+  top: 30px;
+  right: 50px;
+  width: 30px;
+  height: 30px;
+}
+
+.steam-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: steam-rise 2s ease-out infinite;
+}
+
+.steam-particle:nth-child(1) { left: 0; animation-delay: 0s; }
+.steam-particle:nth-child(2) { left: 10px; animation-delay: 0.5s; }
+.steam-particle:nth-child(3) { left: 20px; animation-delay: 1s; }
+
+.delivery-text {
+  text-align: center;
+  color: #fff;
+}
+
+.delivery-text p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.delivery-text p:first-child {
+  font-size: 18px;
+  color: #ff6b6b;
+}
+
+.delivery-text p:last-child {
+  font-size: 14px;
+  color: #4ecdc4;
+}
+
+@keyframes bike-ride {
+  0% { left: -120px; }
+  100% { left: 250px; }
+}
+
+@keyframes wheel-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ride-arm-left {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+@keyframes ride-arm-right {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(40deg); }
+}
+
+@keyframes pedal-leg-left {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes pedal-leg-right {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-20px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 992px) {
+  .header {
+    height: auto;
+  }
+  .header-grid {
+    grid-template-columns: 1fr;
+    padding: 40px 30px;
+  }
+  .header-card {
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
